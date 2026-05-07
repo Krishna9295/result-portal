@@ -6,11 +6,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const loader = document.getElementById('loader');
     const subjectsGrid = document.getElementById('subjectsGrid');
 
-    // API URL
-    // API URL - Uses localhost for development and a production URL when deployed
-    const API_BASE_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-        ? 'http://localhost:5000/api'
-        : 'https://your-backend-service.onrender.com/api'; // Replace this with your actual Render/Railway backend URL after deployment
+    // API URL - Uses relative path for both local development (with proxy) and production
+    const API_BASE_URL = '/api';
 
     searchBtn.addEventListener('click', () => {
         const enrollment = enrollmentInput.value.trim();

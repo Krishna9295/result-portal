@@ -1,0 +1,11 @@
+[build]
+  publish = "frontend"
+  functions = "functions"
+
+[functions]
+  included_files = ["backend/assets/**"]
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api"
+  status = 200

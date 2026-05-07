@@ -38,6 +38,12 @@ app.get('/api/health', (req, res) => {
     res.json({ status: 'OK', studentsLoaded: Object.keys(studentData).length });
 });
 
-app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
-});
+// Export the app for Netlify functions
+module.exports = app;
+
+// Only listen if this file is run directly (not as a module)
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log(`Server is running on port ${PORT}`);
+    });
+}
