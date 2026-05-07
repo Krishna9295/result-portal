@@ -1,0 +1,15 @@
+{
+  "name": "result-portal",
+  "version": "1.0.0",
+  "description": "Student Result Portal",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "backend": "cd backend && npm start"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "xlsx": "^0.18.5"
+  }
+}

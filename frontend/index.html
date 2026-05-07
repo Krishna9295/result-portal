@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Result Portal | Parul University</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>RESULT PORTAL</span>
+            </div>
+            <h1>Academic Performance Dashboard</h1>
+            <p>Access your semester results with your enrollment number</p>
+        </header>
+
+        <section class="search-section">
+            <div class="search-card glass">
+                <div class="input-group">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="enrollmentInput" placeholder="Enter Enrollment Number (e.g. 2503051240001)" autocomplete="off">
+                </div>
+                <button id="searchBtn">
+                    <span>Search Result</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+            <div id="errorMessage" class="error-message"></div>
+        </section>
+
+        <div id="loader" class="loader-container" style="display: none;">
+            <div class="loader"></div>
+            <p>Fetching your records...</p>
+        </div>
+
+        <main id="resultSection" class="result-section" style="display: none;">
+            <div id="printableArea">
+                <div class="student-header-card glass">
+                    <div class="student-info-main">
+                        <div class="profile-icon">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="info-text">
+                            <h2 id="studentName">Student Name</h2>
+                            <p id="enrollmentDisplay">Enrollment: 0000000000000</p>
+                        </div>
+                    </div>
+                    <div class="student-meta">
+                        <div class="meta-item">
+                            <span class="label">Division</span>
+                            <span class="value" id="studentDivision">N/A</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="label">Department</span>
+                            <span class="value" id="studentDept">N/A</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="label">Status</span>
+                            <span class="value" id="studentStatus">N/A</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subjects-grid" id="subjectsGrid">
+                    <!-- Subject cards will be injected here -->
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button id="downloadPdf" class="btn btn-secondary">
+                    <i class="fas fa-file-pdf"></i>
+                    Download PDF
+                </button>
+                <button id="printResult" class="btn btn-primary">
+                    <i class="fas fa-print"></i>
+                    Print Marksheet
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Student Performance Monitoring System. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
